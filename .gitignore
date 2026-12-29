@@ -1,6 +1,5 @@
 venv/
-outputs/
-saved_models/
+
 data/
 users.json
 __pycache__/

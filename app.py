@@ -219,10 +219,9 @@ if not st.session_state.authenticated:
                 else:
                     st.markdown('<div class="login-error">⚠️ Invalid email or password. Access denied.</div>', unsafe_allow_html=True)
 
-            switch_col1, switch_col2 = st.columns([3, 1])
-            with switch_col1:
-                st.markdown('<div class="login-switch" style="text-align:left;margin-top:1rem;">Don\'t have an account?</div>', unsafe_allow_html=True)
-            with switch_col2:
+            st.markdown('<div class="login-switch" style="margin-top:1rem;">Don\'t have an account?</div>', unsafe_allow_html=True)
+            _, signup_col, _ = st.columns([1, 1, 1])
+            with signup_col:
                 if st.button("Sign up", key="go_signup"):
                     st.session_state.auth_page = "signup"
                     st.rerun()
@@ -257,10 +256,9 @@ if not st.session_state.authenticated:
                     st.session_state.auth_page = "login"
                     st.rerun()
 
-            switch_col1, switch_col2 = st.columns([3, 1])
-            with switch_col1:
-                st.markdown('<div class="login-switch" style="text-align:left;margin-top:1rem;">Already have an account?</div>', unsafe_allow_html=True)
-            with switch_col2:
+            st.markdown('<div class="login-switch" style="margin-top:1rem;">Already have an account?</div>', unsafe_allow_html=True)
+            _, signin_col, _ = st.columns([1, 1, 1])
+            with signin_col:
                 if st.button("Sign in", key="go_login"):
                     st.session_state.auth_page = "login"
                     st.rerun()
